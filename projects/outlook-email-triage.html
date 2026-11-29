@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An email assistant that cannot send — Abner Martinez Albizu</title>
+<meta name="description" content="Client work: an AI email-triage automation on Microsoft Graph, limited by its credential rather than its code — no send permission, Exchange scope limited to two mailboxes, and a check on every run that the limit still holds.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>ABNER MARTINEZ ALBIZU</a>
+    <nav>
+      <a href="../index.html#work">work</a>
+      <a href="../index.html#about">about</a>
+      <a href="../index.html#skills">skills</a>
+      <a href="../index.html#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">Client work &middot; Continental Investments International Network &middot; Live since August 2026</p>
+    <h1>An email assistant that cannot send</h1>
+    <p class="lede">The company's owner runs two business mailboxes. I built an automation that reads both, sorts the mail with Claude, drafts replies and shows what still needs him on a small dashboard. The interesting part is the security design: what the assistant is allowed to do is limited by its credential, not by a promise in the code, and every run checks that the limit still holds.</p>
+    <ul class="toolset">
+      <li>Microsoft Graph</li>
+      <li>Microsoft Entra ID</li>
+      <li>Exchange Online RBAC</li>
+      <li>Least privilege</li>
+      <li>Python</li>
+      <li>Claude API</li>
+      <li>GitHub Actions</li>
+      <li>Netlify edge functions</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<article>
+
+  <h2>What it does</h2>
+
+  <p>On a schedule, the automation reads new mail in both mailboxes through Microsoft Graph and has Claude classify each message as Action Required, Informational or Spam. Then it acts, but only in ways that can be undone:</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Decision</th><th>What happens to the message</th></tr></thead>
+    <tbody>
+      <tr><td>Action required</td><td>Tagged with priority, type and due date. Stays where it is and stays unread. If a reply is owed, one is written into Drafts.</td></tr>
+      <tr><td>Informational</td><td>Tagged, marked read, and filed into its matching folder, or into Archive if none matches</td></tr>
+      <tr><td>Suspected spam</td><td>Tagged and moved to Deleted Items. Never purged, so it can always be recovered</td></tr>
+      <tr><td>Not sure</td><td>Tagged Needs Review and nothing else: not moved, not read, not drafted</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The confidence thresholds are deliberately uneven. The automation acts at 0.85, moves spam only at 0.95, and leaves anything under 0.60 alone. Losing a real email to the spam pile costs more than leaving a junk one in the inbox, so spam gets the strictest bar.</p>
+
+  <h2>Least privilege, enforced by the credential</h2>
+
+  <p>The automation signs in as its own app registration in Microsoft Entra ID. Two decisions there do more for security than anything in the code:</p>
+
+  <ul>
+    <li><strong>No permission to send mail.</strong> The app has no <code>Mail.Send</code> permission at all. It can write a reply into Drafts, but it cannot send one, even if the code were wrong or the AI were tricked by a malicious email. That is a property of the credential, not a rule someone has to remember.</li>
+    <li><strong>Two mailboxes, not the whole company.</strong> Microsoft Graph mail permissions normally cover every mailbox in the organization. Exchange Online role-based access control scopes this app to the two mailboxes it serves and nothing else.</li>
+  </ul>
+
+  <h2>Checking the limit on every run</h2>
+
+  <p>Microsoft's documentation warns that Entra permissions and Exchange permissions add together: if someone later grants the app an organization-wide permission in Entra, it quietly overrides the Exchange scope. A test that passed on day one proves nothing about month three.</p>
+
+  <div class="callout">
+    <p><strong>The safety gate.</strong> Before reading a single message, every run tries to open a mailbox it should not be able to reach. It must be refused. If that mailbox ever returns data, the run stops immediately with a scope failure and reads nothing else. The limit is verified every time instead of trusted from a test months ago.</p>
+  </div>
+
+  <h2>A person stays in charge</h2>
+
+  <p>What still needs the owner shows up on a password-protected dashboard, one section per mailbox, with buttons to mark each item done, put it on hold or bin it. Each card carries the AI's one-line summary, how long the message has been waiting and whether it is past due.</p>
+
+  <figure class="figure">
+    <img src="../img/work/outlook-dashboard-demo.jpg" width="1100" height="1306" alt="The Outlook Dashboard with invented sample mail: two mailbox sections, five waiting items with one-line AI summaries, one marked past due, and Done, On hold and Bin buttons on each" loading="lazy">
+    <figcaption>The real dashboard page, rendered with invented sample messages. The live dashboard is password-protected and shows real mail, so it is not shown. The owner's name and mailbox addresses are replaced.</figcaption>
+  </figure>
+
+  <h2>Keeping the AI bill small</h2>
+
+  <p>Classifying the same unread messages again on every run would have cost about $140 a month. The automation keeps a list of every message it has already classified, so a run only pays for mail that is genuinely new and a quiet run costs almost nothing. The expected cost is a few dollars a month. Old entries are pruned after 45 days so the list can't grow forever.</p>
+
+  <h2>Security record</h2>
+
+  <p>The system has a full security record under the <a href="ciinco-security-records.html">company's documentation standard</a>: rated Moderate under FIPS 199, with 37 controls assessed. Its full-history secret scan covered 1,133 commits with no leaked secrets, and its dependency scan found no known vulnerabilities. Its open items are on its POA&amp;M with owners and target dates.</p>
+
+  <h2>Where it stands</h2>
+
+  <p>It has run live in both mailboxes since August 2026. The main thing left to tune is how much mail lands in Needs Review: the thresholds are set to be cautious, so a large share of mail is still left for a person to decide. That's the right side to err on while trust is being built.</p>
+
+  <p class="note">Paid work for Continental Investments International Network, published with permission. Built with Claude as a coding assistant; the security design is mine. Tenant and app identifiers, mailbox addresses and the out-of-scope mailbox used by the safety gate are left out.</p>
+
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; 2026 Abner Martinez Albizu</span>
+    <span><a href="../index.html">&larr; All work</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
