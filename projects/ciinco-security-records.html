@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One security standard for nine business systems — Abner Martinez Albizu</title>
+<meta name="description" content="Client work: a documentation standard and system security plan template built on NIST SP 800-18, FIPS 199, CIS Controls v8.1 and NIST CSF 2.0, applied to nine business systems by Claude AI agents under my direction.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>ABNER MARTINEZ ALBIZU</a>
+    <nav>
+      <a href="../index.html#work">work</a>
+      <a href="../index.html#about">about</a>
+      <a href="../index.html#skills">skills</a>
+      <a href="../index.html#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">Client work &middot; Continental Investments International Network &middot; November 2026</p>
+    <h1>One security standard for nine business systems</h1>
+    <p class="lede">A small company and its clients were running nine web applications and websites with no security record behind any of them. I designed the documentation standard and the system security plan template, chose the frameworks they follow, and directed Claude AI agents to build a full record for each system. This page covers how the frameworks fit together, the rule that keeps the records honest, and what they found.</p>
+    <ul class="toolset">
+      <li>NIST SP 800-18</li>
+      <li>FIPS 199</li>
+      <li>CIS Controls v8.1</li>
+      <li>NIST CSF 2.0</li>
+      <li>NIST Privacy Framework</li>
+      <li>OWASP ASVS L1</li>
+      <li>WCAG 2.2 AA</li>
+      <li>Claude AI agents</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap narrow">
+<article>
+
+  <h2>The problem</h2>
+
+  <p>Over a few months the company had put nine systems into use: a bookkeeping app, a weekly planner with AI meeting reports, a deal tracker, a contact directory, an email-triage dashboard, a document search and filing system over SharePoint, a bilingual AI writing app in pilot, and two public websites. Most of them hold personal or financial data.</p>
+
+  <p>None of them had a record anyone could hand to an auditor, an insurer or a new administrator. Nobody could answer, in one place, the questions that matter when something goes wrong: what data the system holds, who can get in, where the secrets live, how to restore it, and what is still missing.</p>
+
+  <h2>What I designed, and what the agents did</h2>
+
+  <p>I wrote the rules once so every system would be documented the same way, by a person or by an AI agent:</p>
+
+  <ul>
+    <li><strong>A documentation standard.</strong> One format for every document: a classification label (Confidential, Internal or Public) on every page, a fixed status vocabulary (Implemented, Partial, Planned, Not applicable, Verify), fixed risk levels (Low, Moderate, High), version and revision history, ISO 8601 dates, and evidence referenced by its path in the archive. Working data such as the control matrix, risk register and POA&amp;M is kept as CSV and shown as tables in the documents that cite it. No document at any level may contain a password, key or token.</li>
+    <li><strong>A system security plan template</strong> with ten fixed sections: executive summary, scope, system description, security categorization, security controls, privacy plan, risk register, incident response and continuity, POA&amp;M, and an approval page for the owner's signature.</li>
+    <li><strong>A fixed archive layout</strong> of nine folders: guides; setup and recovery; a copy of the application; change history; architecture and inventory; security; data and privacy; vendors; and compliance and verification. Every file is listed in a SHA-256 manifest so the archive can be checked for tampering.</li>
+    <li><strong>The instructions the agents follow,</strong> including which frameworks to use, what each section must cover and what the agent may not do: work read-only on live systems, archive the database structure but not real personal data unless I approve it, never put a secret in the archive (only where each secret lives), and never test a restore against production.</li>
+  </ul>
+
+  <p>Claude AI agents then built the record for each system under my direction, working from the code, the hosting and database settings, and the owner's answers. I reviewed what came back and made the decisions the agents flagged for a person. Every document says it was prepared by Claude for the system owner, and I say the same here: I designed the system and directed the work; I did not write every page by hand.</p>
+
+  <h2>How the frameworks fit together</h2>
+
+  <p>Each framework answers a different question, so the plan uses them together rather than picking one:</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Framework</th><th>What it does in the record</th></tr></thead>
+    <tbody>
+      <tr><td>NIST SP 800-18 Rev. 1</td><td>The structure of the system security plan: what the system is, its boundary, who is responsible, how it is protected</td></tr>
+      <tr><td>FIPS 199</td><td>Rates the impact of losing confidentiality, integrity and availability as Low, Moderate or High. The overall rating is the highest of the three</td></tr>
+      <tr><td>CIS Controls v8.1, Implementation Group 1</td><td>The control set: concrete safeguards such as asset inventory, MFA for administrative access and automated backups</td></tr>
+      <tr><td>NIST CSF 2.0</td><td>Maps every control to a function (Govern, Identify, Protect, Detect, Respond, Recover) so gaps show up by function, not just one by one</td></tr>
+      <tr><td>NIST Privacy Framework</td><td>The privacy plan: what personal data is held and why, notices and consent, access and deletion requests, retention, processors, breach notification</td></tr>
+      <tr><td>OWASP ASVS Level 1</td><td>A review of each app's sign-in and security configuration</td></tr>
+      <tr><td>WCAG 2.2 AA</td><td>An accessibility check: automated scan plus manual notes</td></tr>
+      <tr><td>CycloneDX</td><td>The format of each system's software bill of materials (SBOM)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Every control in the matrix carries its CIS safeguard number, its CSF function, how it is implemented, its status, the path to its evidence and an owner. A row looks like this:</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>CIS</th><th>CSF</th><th>Control</th><th>Status</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>1.1</td><td>Identify</td><td>Asset inventory</td><td>Implemented</td><td>5 - Architecture and inventory/&hellip;</td></tr>
+      <tr><td>6.5</td><td>Protect</td><td>MFA for administrative access</td><td>Partial</td><td>6 - Security/Account and Access Register</td></tr>
+      <tr><td>11.2</td><td>Recover</td><td>Automated backups</td><td>Planned</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>The rule that keeps it honest.</strong> A control is marked Implemented only if its evidence column points to a real file in the archive. Anything else is Partial or Planned, and every Partial or Planned control gets an entry in the POA&amp;M with an owner and a target date. The plans say a system is &ldquo;aligned with&rdquo; a framework, never &ldquo;compliant with&rdquo; or &ldquo;certified&rdquo;, and sector rules that might apply are flagged for the owner's review rather than concluded.</p>
+  </div>
+
+  <h2>What the records found</h2>
+
+  <p>Across the nine systems the plans assess 351 controls:</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Status</th><th>Controls</th></tr></thead>
+    <tbody>
+      <tr><td>Implemented, with evidence on file</td><td>98</td></tr>
+      <tr><td>Partial</td><td>174</td></tr>
+      <tr><td>Planned</td><td>62</td></tr>
+      <tr><td>Not applicable</td><td>17</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Under FIPS 199, five systems rate High overall and four Moderate. The High ratings come from what the systems hold or control: financial records, client deal data, meeting recordings, a document library of about 20,000 items, and the administrator access and DNS behind a public website.</p>
+
+  <p>Fewer than a third of the controls are Implemented, and that is the point of the exercise: the records turned &ldquo;we think it's fine&rdquo; into a list with owners and dates. The gaps that came up most often were backups that exist but haven't been tested or automated, MFA not yet evidenced on every administrator and service account, no retention schedule for logs and personal data, vendor data-processing agreements not on file, and one person holding every administrator role.</p>
+
+  <h2>Checking the work</h2>
+
+  <p>Each archive ends with a verification log: what was checked, how, by whom, when and the result. The checks include:</p>
+
+  <ul>
+    <li><strong>Full-history secret scans</strong> of every repository with gitleaks or detect-secrets. The email-triage system's scan covered 1,133 commits and found no leaked secrets.</li>
+    <li><strong>Dependency vulnerability scans</strong> with pip-audit or npm audit.</li>
+    <li><strong>Restore tests</strong> from git bundles in a throw-away environment, never against production, so the recovery runbooks are proven rather than assumed.</li>
+    <li><strong>Accessibility scans</strong> with axe-core against WCAG 2.2 AA.</li>
+  </ul>
+
+  <h2>Where it stands</h2>
+
+  <p>Each system has a printed records binder: an owner approval sheet first, then paper copies of the security plan, the incident response, restore and continuity runbooks, contacts, the access register and the breach procedure, kept in a locked drawer. The owner has signed the bookkeeping app's security plan; the other eight are awaiting signature. The records are kept current: the bookkeeping app's archive has been reissued at each release, with a new restore test each time.</p>
+
+  <p class="note">Paid work for Continental Investments International Network and its clients, published with permission. Totals only: system addresses, account names, configuration details and individual open weaknesses are left out.</p>
+
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; 2026 Abner Martinez Albizu</span>
+    <span><a href="../index.html">&larr; All work</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
